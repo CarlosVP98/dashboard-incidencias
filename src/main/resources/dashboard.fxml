@@ -1,49 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Declaración obligatoria: dice que es XML y que los acentos están en UTF-8. -->
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.SplitPane?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.Tooltip?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.VBox?>
+<!-- Cada tipo de etiqueta que se use abajo necesita su import.
+     Si falta uno: "LoadException: X is not a valid type". -->
+<?import javafx.scene.control.Button?>       <!-- botón -->
+<?import javafx.scene.control.ComboBox?>     <!-- desplegable -->
+<?import javafx.scene.control.Label?>        <!-- etiqueta de texto -->
+<?import javafx.scene.control.Separator?>    <!-- línea separadora -->
+<?import javafx.scene.control.SplitPane?>    <!-- panel dividido en dos, con barra arrastrable -->
+<?import javafx.scene.control.TableColumn?>  <!-- columna de tabla -->
+<?import javafx.scene.control.TableView?>    <!-- tabla -->
+<?import javafx.scene.control.TextField?>    <!-- caja de texto de una línea -->
+<?import javafx.scene.control.Tooltip?>      <!-- globo de ayuda al pasar el ratón -->
+<?import javafx.scene.layout.BorderPane?>    <!-- contenedor con 5 zonas: top, left, center, right, bottom -->
+<?import javafx.scene.layout.HBox?>          <!-- contenedor que coloca a sus hijos en horizontal -->
+<?import javafx.scene.layout.Region?>        <!-- rectángulo vacío: se usa como espaciador -->
+<?import javafx.scene.layout.VBox?>          <!-- contenedor que coloca a sus hijos en vertical -->
 
+<!-- Nodo raíz: BorderPane.
+     styleClass="raiz"  -> le pone la clase CSS .raiz (fondo gris de la app).
+     stylesheets="@..." -> carga la hoja de estilos (la @ significa ruta relativa a este FXML).
+     xmlns / xmlns:fx   -> espacios de nombres de JavaFX y de las etiquetas fx:.
+     fx:controller      -> clase Java que gobernará este FXML. Sin esto no hay @FXML ni onAction. -->
 <BorderPane styleClass="raiz" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.dam.di.incidencias.DashboardController">
 
     <!-- Parte de arriba: cabecera, indicadores y filtros -->
-    <top>
-        <VBox styleClass="zona-superior">
+    <top>   <!-- propiedad "top" del BorderPane: lo que va arriba -->
+        <VBox styleClass="zona-superior">   <!-- VBox: apila sus hijos en vertical. Clase CSS para márgenes -->
 
-            <HBox alignment="CENTER_LEFT" styleClass="cabecera">
-                <Label styleClass="titulo-app" text="Gestión de incidencias" />
-                <Region HBox.hgrow="ALWAYS" />
+            <!-- ===== Fila 1: cabecera ===== -->
+            <HBox alignment="CENTER_LEFT" styleClass="cabecera">   <!-- HBox: hijos en horizontal, alineados a la izquierda -->
+                <Label styleClass="titulo-app" text="Gestión de incidencias" />   <!-- título grande de la app -->
+                <Region HBox.hgrow="ALWAYS" />   <!-- espaciador: crece y empuja el botón a la derecha -->
                 <Button fx:id="btnNueva" onAction="#abrirFormularioNueva" styleClass="boton-principal" text="+ Nueva incidencia">
+                <!-- fx:id  -> nombre del campo @FXML en el controlador (debe coincidir exactamente).
+                     onAction -> al pulsar se llama al método indicado del controlador.
+                     styleClass -> clase(s) CSS; varias se separan con coma. -->
                <tooltip>
-                  <Tooltip text="Abre el formulario para registrar una incidencia" />
-               </tooltip></Button>
+               <!-- <tooltip> es una PROPIEDAD del botón (Control.setTooltip), no un hijo.
+                    Por eso va dentro del botón y no al revés. -->
+                  <Tooltip text="Abre el formulario para registrar una incidencia" />   <!-- texto del globo -->
+               </tooltip></Button>   <!-- cierre del botón -->
             </HBox>
 
-            <HBox styleClass="indicadores">
+            <!-- ===== Fila 2: tarjetas KPI ===== -->
+            <HBox styleClass="indicadores">   <!-- reparte las tarjetas en horizontal -->
                 <VBox maxWidth="Infinity" styleClass="kpi-tarjeta, kpi-total" HBox.hgrow="ALWAYS">
-                    <Label styleClass="kpi-texto" text="TOTAL">
+                <!-- maxWidth="Infinity" = puede crecer sin límite.
+                     styleClass con coma = AÑADE DOS clases: .kpi-tarjeta (aspecto) y .kpi-total (color de la barra).
+                     HBox.hgrow="ALWAYS" = se queda con parte del espacio sobrante. -->
+                    <Label styleClass="kpi-texto" text="TOTAL">   <!-- texto fijo de la tarjeta -->
                   <tooltip>
                      <Tooltip text="Aqui se muestran el numero de incidencias totales" />
                   </tooltip></Label>
-                    <Label fx:id="lblTotal" styleClass="kpi-valor" text="0" />
+                    <Label fx:id="lblTotal" styleClass="kpi-valor" text="0" />   <!-- número: lo rellena el controlador -->
                 </VBox>
+
                 <VBox maxWidth="Infinity" styleClass="kpi-tarjeta, kpi-abiertas" HBox.hgrow="ALWAYS">
-                    <Label styleClass="kpi-texto" text="● ABIERTAS">
+                    <Label styleClass="kpi-texto" text="● ABIERTAS">   <!-- el símbolo no es decoración: accesibilidad -->
                   <tooltip>
                      <Tooltip text="Aqui solo se muestran el total de incidencias abiertas" />
                   </tooltip></Label>
                     <Label fx:id="lblAbiertas" styleClass="kpi-valor" text="0" />
                 </VBox>
+
                 <VBox maxWidth="Infinity" styleClass="kpi-tarjeta, kpi-proceso" HBox.hgrow="ALWAYS">
                     <Label styleClass="kpi-texto" text="◐ EN PROCESO">
                   <tooltip>
@@ -51,6 +71,7 @@
                   </tooltip></Label>
                     <Label fx:id="lblEnProceso" styleClass="kpi-valor" text="0" />
                 </VBox>
+
                 <VBox maxWidth="Infinity" styleClass="kpi-tarjeta, kpi-resueltas" HBox.hgrow="ALWAYS">
                     <Label styleClass="kpi-texto" text="✔ RESUELTAS">
                   <tooltip>
@@ -60,57 +81,74 @@
                 </VBox>
             </HBox>
 
+            <!-- ===== Fila 3: barra de filtros ===== -->
             <HBox alignment="CENTER_LEFT" styleClass="barra-filtros">
                 <TextField fx:id="txtBuscar" promptText="Buscar por título, descripción o categoría..." HBox.hgrow="ALWAYS" />
-                <Label text="Estado:" />
-                <ComboBox fx:id="cmbFiltroEstado" />
+                <!-- promptText = texto de ayuda gris que desaparece al escribir.
+                     HBox.hgrow="ALWAYS" = la caja de búsqueda se come el espacio libre. -->
+
+                <Label text="Estado:" />   <!-- etiqueta del filtro -->
+                <ComboBox fx:id="cmbFiltroEstado" />   <!-- desplegable: sus opciones las pone el controlador -->
                 <Button fx:id="btnLimpiar" onAction="#limpiarFiltros" styleClass="boton-secundario" text="Limpiar filtros" />
+                <!-- botón que llama a limpiarFiltros() del controlador -->
             </HBox>
 
         </VBox>
     </top>
 
     <!-- Centro: tabla y panel de detalle -->
-    <center>
+    <center>   <!-- propiedad "center" del BorderPane: ocupa todo el espacio restante -->
         <SplitPane dividerPositions="0.65" styleClass="zona-central">
-            <TableView fx:id="tabla">
-                <columns>
+        <!-- SplitPane divide el espacio en dos paneles con una barra arrastrable.
+             dividerPositions="0.65" = la barra está al 65 %: izquierda 65 %, derecha 35 %. -->
+            <TableView fx:id="tabla">   <!-- la tabla de incidencias -->
+                <columns>   <!-- propiedad getColumns(): lista de columnas -->
+                    <!-- Cada TableColumn declara SU CABECERA Y ANCHO.
+                         Qué dato muestra cada una se decide en Java con setCellValueFactory. -->
                     <TableColumn fx:id="colId" maxWidth="70" prefWidth="50" text="ID" />
                     <TableColumn fx:id="colTitulo" prefWidth="280" text="Título" />
                     <TableColumn fx:id="colCategoria" prefWidth="110" text="Categoría" />
                     <TableColumn fx:id="colPrioridad" prefWidth="90" text="Prioridad" />
                     <TableColumn fx:id="colEstado" prefWidth="120" text="Estado" />
                 </columns>
-                <placeholder>
+                <placeholder>   <!-- lo que se muestra cuando la tabla está vacía -->
                     <Label text="No hay incidencias que coincidan con la búsqueda" />
                 </placeholder>
             </TableView>
 
-            <VBox minWidth="260" styleClass="panel-detalle">
-                <Label styleClass="titulo-seccion" text="Detalle de la incidencia" />
-                <Separator />
+            <VBox minWidth="260" styleClass="panel-detalle">   <!-- panel derecho con el detalle -->
+                <Label styleClass="titulo-seccion" text="Detalle de la incidencia" />   <!-- título del panel -->
+                <Separator />   <!-- línea horizontal -->
 
-                <VBox styleClass="detalle-campo">
-                    <Label styleClass="detalle-nombre" text="Título" />
+                <VBox styleClass="detalle-campo">   <!-- un campo del detalle: nombre arriba, valor abajo -->
+                    <Label styleClass="detalle-nombre" text="Título" />   <!-- nombre del campo (pequeño y gris) -->
                     <Label fx:id="lblDetalleTitulo" styleClass="detalle-valor" text="Selecciona una incidencia de la tabla" />
+                    <!-- fx:id -> este Label lo rellena el controlador -->
                 </VBox>
+
                 <VBox styleClass="detalle-campo">
                     <Label styleClass="detalle-nombre" text="Categoría · Prioridad" />
                     <Label fx:id="lblDetalleCategoria" styleClass="detalle-valor" text="—" />
                 </VBox>
+
                 <VBox styleClass="detalle-campo">
                     <Label styleClass="detalle-nombre" text="Fecha de alta" />
                     <Label fx:id="lblDetalleFecha" styleClass="detalle-valor" text="—" />
                 </VBox>
+
                 <VBox styleClass="detalle-campo">
                     <Label styleClass="detalle-nombre" text="Descripción" />
                     <Label fx:id="lblDetalleDescripcion" maxWidth="Infinity" styleClass="detalle-valor, detalle-descripcion" text="—" wrapText="true" />
+                    <!-- wrapText="true" = el texto salta de línea si no cabe -->
                 </VBox>
 
                 <Separator />
-                <Label styleClass="titulo-seccion" text="Cambiar estado" />
+                <Label styleClass="titulo-seccion" text="Cambiar estado" />   <!-- título de la sección -->
                 <ComboBox fx:id="cmbNuevoEstado" maxWidth="Infinity" promptText="Elige el nuevo estado" />
+                <!-- desplegable con los 3 estados; su contenido lo pone initialize() -->
                 <Button fx:id="btnAplicarEstado" disable="true" maxWidth="Infinity" onAction="#aplicarCambioEstado" styleClass="boton-principal" text="Aplicar cambio">
+                <!-- disable="true" = empieza deshabilitado (hasta que se seleccione una fila).
+                     maxWidth="Infinity" = ocupa todo el ancho del panel. -->
                <tooltip>
                   <Tooltip text="   Cambia el estado de la incidencia seleccionada" />
                </tooltip></Button>
@@ -119,11 +157,11 @@
     </center>
 
     <!-- Abajo: barra de estado -->
-    <bottom>
+    <bottom>   <!-- propiedad "bottom": franja fija abajo -->
         <HBox alignment="CENTER_LEFT" styleClass="barra-estado">
-            <Label fx:id="lblMensaje" styleClass="mensaje" text="Listo" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblContador" text="Mostrando 0 de 0 incidencias" />
+            <Label fx:id="lblMensaje" styleClass="mensaje" text="Listo" />   <!-- mensajes de la app -->
+            <Region HBox.hgrow="ALWAYS" />   <!-- espaciador: empuja el contador a la derecha -->
+            <Label fx:id="lblContador" text="Mostrando 0 de 0 incidencias" />   <!-- filas visibles / total -->
         </HBox>
     </bottom>
 

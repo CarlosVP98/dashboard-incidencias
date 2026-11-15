@@ -3,213 +3,222 @@
  *
  * En JavaFX las propiedades CSS empiezan por "-fx-".
  * Los selectores que empiezan por "." son clases de estilo: en Java se
- * asignan con  nodo.getStyleClass().add("nombre-clase").
+ * asignan con  nodo.getStyleClass().add("nombre-clase")  y en el FXML con
+ * styleClass="nombre-clase".
  */
 
-/* Colores comunes 
+/* Colores comunes
  * En JavaFX se pueden definir "colores con nombre" en .root y
  * reutilizarlos en todo el archivo. Si cambiamos uno aquí, cambia en
  * toda la aplicación (consistencia). */
 .root {
-    -color-fondo: #f4f6f9;
-    -color-superficie: #ffffff;
-    -color-borde: #d9dee5;
-    -color-texto: #1f2933;
-    -color-texto-suave: #616e7c;
-    -color-primario: #2563eb;
-    -color-primario-oscuro: #1d4ed8;
+    /* .root es la clase que JavaFX pone AUTOMÁTICAMENTE en la raíz de la escena. */
+    -color-fondo: #f4f6f9;          /* gris muy claro del fondo general */
+    -color-superficie: #ffffff;     /* blanco de tarjetas, paneles y diálogo */
+    -color-borde: #d9dee5;          /* gris de los bordes finos */
+    -color-texto: #1f2933;          /* color del texto normal (casi negro) */
+    -color-texto-suave: #616e7c;    /* gris del texto secundario */
+    -color-primario: #2563eb;       /* azul de los botones principales */
+    -color-primario-oscuro: #1d4ed8;/* azul más oscuro, para el hover */
 
-    -color-abierta: #dc2626;
-    -color-proceso: #d97706;
-    -color-resuelta: #16a34a;
+    -color-abierta: #dc2626;        /* rojo del estado ABIERTA */
+    -color-proceso: #d97706;        /* naranja del estado EN PROCESO */
+    -color-resuelta: #16a34a;       /* verde del estado RESUELTA */
 
-    -fx-font-family: "Segoe UI", "Arial", sans-serif;
-    -fx-font-size: 13px;
-    /* Color de texto por defecto de todos los controles (variable de JavaFX) */
-    -fx-text-base-color: -color-texto;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;   /* tipografía (con alternativas) */
+    -fx-font-size: 13px;                                /* tamaño base del texto */
+    /* Color de texto por defecto de todos los controles (variable propia de JavaFX) */
+    -fx-text-base-color: -color-texto;   /* sobrescribe el color de texto de los controles */
 }
 
 .raiz {
-    -fx-background-color: -color-fondo;
+    /* .raiz (con z) es NUESTRA clase, puesta a mano en el BorderPane del FXML.
+       No confundir con .root, que la pone JavaFX. */
+    -fx-background-color: -color-fondo;   /* fondo general de la ventana */
 }
 
 /* ---------- Zona superior ---------- */
 .zona-superior {
-    -fx-spacing: 14px;
-    -fx-padding: 16px 20px 8px 20px;
+    -fx-spacing: 14px;                  /* separación vertical entre la cabecera, los KPIs y los filtros */
+    -fx-padding: 16px 20px 8px 20px;    /* margen interior: arriba, derecha, abajo, izquierda */
 }
 
 .cabecera {
-    -fx-spacing: 12px;
+    -fx-spacing: 12px;   /* separación horizontal entre título, espaciador y botón */
 }
 
 .titulo-app {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
+    -fx-font-size: 22px;     /* título grande */
+    -fx-font-weight: bold;   /* en negrita */
 }
 
 /* ---------- Botones ---------- */
 .boton-principal {
-    -fx-background-color: -color-primario;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-padding: 8px 16px;
-    -fx-background-radius: 6px;
-    -fx-cursor: hand;
+    -fx-background-color: -color-primario;   /* fondo azul */
+    -fx-text-fill: white;                    /* texto blanco */
+    -fx-font-weight: bold;                   /* negrita */
+    -fx-padding: 8px 16px;                   /* relleno interno: 8 arriba/abajo, 16 lados */
+    -fx-background-radius: 6px;              /* esquinas redondeadas */
+    -fx-cursor: hand;                        /* el ratón se convierte en mano */
 }
 
 .boton-principal:hover {
-    -fx-background-color: -color-primario-oscuro;
+    /* :hover = pseudo-clase: se aplica SOLO cuando el ratón está encima */
+    -fx-background-color: -color-primario-oscuro;   /* azul más oscuro al pasar el ratón */
 }
 
 .boton-secundario {
-    -fx-background-color: -color-superficie;
-    -fx-border-color: -color-borde;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-    -fx-padding: 7px 14px;
-    -fx-cursor: hand;
+    -fx-background-color: -color-superficie;   /* fondo blanco */
+    -fx-border-color: -color-borde;            /* borde gris */
+    -fx-border-radius: 6px;                    /* esquinas del borde */
+    -fx-background-radius: 6px;                /* esquinas del fondo (deben coincidir) */
+    -fx-padding: 7px 14px;                     /* relleno interno */
+    -fx-cursor: hand;                          /* mano al pasar el ratón */
 }
 
 .boton-secundario:hover {
-    -fx-background-color: #eef1f5;
+    -fx-background-color: #eef1f5;   /* gris claro al pasar el ratón */
 }
 
 /* ---------- Tarjetas de indicadores ---------- */
 .indicadores {
-    -fx-spacing: 14px;
+    -fx-spacing: 14px;   /* separación entre tarjetas */
 }
 
 .kpi-tarjeta {
-    -fx-background-color: -color-superficie;
-    -fx-background-radius: 8px;
-    -fx-border-color: -color-borde;
-    -fx-border-radius: 8px;
-    -fx-padding: 12px 16px;
-    -fx-spacing: 4px;
+    -fx-background-color: -color-superficie;   /* fondo blanco */
+    -fx-background-radius: 8px;                /* esquinas redondeadas */
+    -fx-border-color: -color-borde;            /* borde gris */
+    -fx-border-radius: 8px;                    /* esquinas del borde */
+    -fx-padding: 12px 16px;                    /* relleno interior */
+    -fx-spacing: 4px;                          /* separación entre el texto y el número */
     /* Barra de color a la izquierda: la ponemos con un borde más grueso */
-    -fx-border-width: 1px 1px 1px 5px;
+    -fx-border-width: 1px 1px 1px 5px;         /* arriba, derecha, abajo, izquierda: el izquierdo mide 5 px */
 }
 
 .kpi-texto {
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -color-texto-suave;
+    -fx-font-size: 12px;                    /* texto pequeño de la tarjeta */
+    -fx-font-weight: bold;                  /* negrita */
+    -fx-text-fill: -color-texto-suave;      /* gris */
 }
 
 .kpi-valor {
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
+    -fx-font-size: 30px;     /* número grande */
+    -fx-font-weight: bold;   /* negrita */
 }
 
 /* Color de la barra lateral de cada tarjeta. El color es un apoyo:
  * el estado también se indica con el símbolo y el texto. */
-.kpi-total     { -fx-border-color: -color-borde -color-borde -color-borde -color-primario; }
-.kpi-abiertas  { -fx-border-color: -color-borde -color-borde -color-borde -color-abierta; }
-.kpi-proceso   { -fx-border-color: -color-borde -color-borde -color-borde -color-proceso; }
-.kpi-resueltas { -fx-border-color: -color-borde -color-borde -color-borde -color-resuelta; }
+.kpi-total     { -fx-border-color: -color-borde -color-borde -color-borde -color-primario; }  /* barra azul a la izquierda */
+.kpi-abiertas  { -fx-border-color: -color-borde -color-borde -color-borde -color-abierta; }   /* barra roja */
+.kpi-proceso   { -fx-border-color: -color-borde -color-borde -color-borde -color-proceso; }   /* barra naranja */
+.kpi-resueltas { -fx-border-color: -color-borde -color-borde -color-borde -color-resuelta; }  /* barra verde */
+/* Los 4 valores son: arriba, derecha, abajo, izquierda. Solo cambia el de la izquierda. */
 
 /* ---------- Barra de búsqueda y filtro ---------- */
 .barra-filtros {
-    -fx-spacing: 10px;
-    -fx-padding: 4px 0 4px 0;
+    -fx-spacing: 10px;            /* separación entre los controles */
+    -fx-padding: 4px 0 4px 0;     /* pequeño margen vertical */
 }
 
 .text-field, .combo-box {
-    -fx-pref-height: 32px;
+    /* Selector agrupado: se aplica a los dos tipos a la vez */
+    -fx-pref-height: 32px;   /* altura común para que queden alineados */
 }
 
 /* ---------- Zona central ---------- */
 .zona-central {
-    -fx-padding: 8px 20px 12px 20px;
-    -fx-background-color: transparent;
-    -fx-box-border: transparent;
+    -fx-padding: 8px 20px 12px 20px;      /* margen alrededor de la tabla y el detalle */
+    -fx-background-color: transparent;    /* sin fondo propio */
+    -fx-box-border: transparent;          /* quita el borde que SplitPane pinta por defecto */
 }
 
 .table-view {
-    -fx-background-radius: 6px;
-    -fx-border-color: -color-borde;
-    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;              /* esquinas redondeadas de la tabla */
+    -fx-border-color: -color-borde;          /* borde gris */
+    -fx-border-radius: 6px;                  /* esquinas del borde */
 }
 
 .table-view .column-header {
-    -fx-font-weight: bold;
+    /* Selector descendiente: solo las cabeceras que están DENTRO de una tabla */
+    -fx-font-weight: bold;   /* cabeceras en negrita */
 }
 
 /* ---------- Panel de detalle ---------- */
 .panel-detalle {
-    -fx-background-color: -color-superficie;
-    -fx-border-color: -color-borde;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-    -fx-padding: 16px;
-    -fx-spacing: 10px;
+    -fx-background-color: -color-superficie;   /* fondo blanco */
+    -fx-border-color: -color-borde;            /* borde gris */
+    -fx-border-radius: 6px;                    /* esquinas del borde */
+    -fx-background-radius: 6px;                /* esquinas del fondo */
+    -fx-padding: 16px;                         /* relleno interior */
+    -fx-spacing: 10px;                         /* separación vertical entre sus hijos */
 }
 
 .titulo-seccion {
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
+    -fx-font-size: 15px;     /* títulos dentro del panel */
+    -fx-font-weight: bold;   /* negrita */
 }
 
 .detalle-campo {
-    -fx-spacing: 2px;
+    -fx-spacing: 2px;   /* poca separación entre el nombre del campo y su valor */
 }
 
 .detalle-nombre {
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -color-texto-suave;
+    -fx-font-size: 11px;                 /* nombre del campo en pequeño */
+    -fx-font-weight: bold;               /* negrita */
+    -fx-text-fill: -color-texto-suave;   /* gris */
 }
 
 .detalle-valor {
-    -fx-font-size: 14px;
+    -fx-font-size: 14px;   /* valor un poco más grande que el texto normal */
 }
 
 .detalle-descripcion {
-    -fx-background-color: #f8fafc;
-    -fx-padding: 8px;
-    -fx-background-radius: 4px;
+    -fx-background-color: #f8fafc;   /* fondo gris muy claro, como una caja */
+    -fx-padding: 8px;                /* relleno interior */
+    -fx-background-radius: 4px;      /* esquinas redondeadas */
 }
 
 /* ---------- Barra de estado ---------- */
 .barra-estado {
-    -fx-background-color: -color-superficie;
-    -fx-border-color: -color-borde transparent transparent transparent;
-    -fx-padding: 8px 20px;
+    -fx-background-color: -color-superficie;   /* fondo blanco */
+    -fx-border-color: -color-borde transparent transparent transparent;   /* solo borde superior */
+    -fx-padding: 8px 20px;                     /* relleno interior */
 }
 
 .mensaje {
-    -fx-font-weight: bold;
+    -fx-font-weight: bold;   /* el mensaje de estado va en negrita */
 }
 
 /* ---------- Formulario "Nueva incidencia" ---------- */
 .dialogo-formulario {
-    -fx-background-color: -color-superficie;
-    -fx-padding: 8px 12px 12px 12px;
+    /* Estas clases se aplican desde Java al DialogPane del diálogo */
+    -fx-background-color: -color-superficie;   /* fondo blanco */
+    -fx-padding: 8px 12px 12px 12px;           /* relleno interior */
 }
 
 .dialogo-formulario .header-panel {
-    -fx-background-color: -color-superficie;
+    -fx-background-color: -color-superficie;   /* la cabecera del diálogo, del mismo color que el fondo */
 }
 
 .dialogo-formulario .header-panel .label {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
+    -fx-font-size: 16px;     /* texto de la cabecera más grande */
+    -fx-font-weight: bold;   /* negrita */
 }
 
 .form-rejilla {
-    -fx-hgap: 12px;
-    -fx-vgap: 12px;
-    -fx-min-width: 440px;
+    -fx-hgap: 12px;          /* separación horizontal entre columnas */
+    -fx-vgap: 12px;          /* separación vertical entre filas */
+    -fx-min-width: 440px;    /* ancho mínimo de la rejilla (si no, el diálogo queda muy estrecho) */
 }
 
 .form-ayuda {
-    -fx-font-size: 11px;
-    -fx-text-fill: -color-texto-suave;
+    -fx-font-size: 11px;                 /* texto de ayuda en pequeño */
+    -fx-text-fill: -color-texto-suave;   /* gris */
 }
 
 /* El error lleva símbolo y texto: el rojo es solo un refuerzo */
 .form-error {
-    -fx-text-fill: -color-abierta;
-    -fx-font-weight: bold;
+    -fx-text-fill: -color-abierta;   /* texto en rojo */
+    -fx-font-weight: bold;           /* negrita */
 }
